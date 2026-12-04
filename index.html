@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BD Rajmistri 3D - Modular Edition</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <meta name="google-site-verification" content="v3wpoyjchb0d3GI-fXZ9cRq4BTWx1wEMxuTsTaqfd-4" />
+</head>
+<body>
+
+  <!-- Start Screen -->
+  <div id="start-screen" class="overlay">
+    <div class="card">
+      <h1 id="ui-title">🧱 BD Rajmistri 3D <span class="badge">Modular</span></h1>
+      <p id="ui-subtitle">
+        Explore a massive living city on your bicycle, meet the Owner inside his house for funds, order bulk trucks from distant factories, and build step-by-step!
+      </p>
+      <div id="continue-note" class="save-note" style="display:none;">
+        💾 Saved progress found!
+      </div>
+      <div class="guide-box" id="ui-guide">
+        <div>• <strong>Tools:</strong> <b>[1]</b> Hand, <b>[2]</b> Hammer, <b>[3]</b> Spade/Trowel, <b>[4]</b> Bucket</div>
+        <div>• <strong>Bicycle:</strong> <b>[V]</b> Mount/Dismount | <strong>Camera:</strong> <b>[C]</b> 3rd/1st Person</div>
+        <div>• <strong>Mega Map:</strong> <b>[M]</b> | <strong>Interact/Gate:</strong> <b>[E]</b> | <strong>Settings:</strong> <b>[P]</b> | <strong>Fast +30s:</strong> <b>[T]</b></div>
+      </div>
+      <div class="start-actions">
+        <button class="btn-primary" id="start-btn">Start Work</button>
+        <button class="btn-danger" id="reset-btn" style="display:none;">New Game (Reset)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Factory / Malik / Hardware Modal -->
+  <div id="shop-modal" class="overlay">
+    <div class="card">
+      <h1 id="shop-title">🏭 Factory</h1>
+      <p><span id="ui-cash-lbl">Cash</span>: <span id="shop-taka" class="taka">৳ 0</span></p>
+      <div id="shop-items-container"></div>
+      <button class="btn-primary" id="close-shop" style="margin-top:14px; padding:10px 24px; font-size:15px;">Exit</button>
+    </div>
+  </div>
+
+  <!-- Mixing Pit Modal -->
+  <div id="mixer-modal" class="overlay">
+    <div class="card">
+      <h1 id="ui-mix-title">🪣 Concrete & Mortar Mixing Pit</h1>
+      <p id="ui-mix-sub">Pour exact material ratios and mix with your Spade!</p>
+      <div class="mix-grid">
+        <div class="mix-box"><div><span>Cement</span>: <strong id="mix-cement">0</strong></div><button class="buy-btn" id="btn-add-cement">+1 Bag</button></div>
+        <div class="mix-box"><div><span>Sand</span>: <strong id="mix-sand">0</strong></div><button class="buy-btn" id="btn-add-sand">+1 Basket</button></div>
+        <div class="mix-box"><div><span>Khoaa</span>: <strong id="mix-khoaa">0</strong></div><button class="buy-btn" id="btn-add-khoaa">+1 Basket</button></div>
+        <div class="mix-box"><div><span>Water</span>: <strong id="mix-water">0</strong></div><button class="buy-btn" id="btn-add-water">+1 Bucket</button></div>
+      </div>
+      <div class="mix-recipe-note" id="ui-mix-recipe">
+        • <b>Concrete (Pillars/Roof):</b> 1 Cement + 1 Sand + 1 Khoaa + 1 Water<br>
+        • <b>Brick Mortar (Walls):</b> 1 Cement + 2 Sand + 1 Water
+      </div>
+      <div id="mix-status" class="save-note" style="background:rgba(56,189,248,0.18); border-color:#38bdf8; color:#bae6fd;">
+        Ready in Pit: Concrete 0 | Mortar 0
+      </div>
+      <div class="start-actions" style="margin-top:10px;">
+        <button class="btn-primary" id="btn-stir-mix" style="padding:10px 18px; font-size:14px;">⛏️ Mix (<span id="mix-progress">0/5</span>)</button>
+        <button class="buy-btn" id="btn-take-concrete">🪣 Take Concrete</button>
+        <button class="buy-btn" id="btn-take-mortar">🧱 Take Mortar</button>
+      </div>
+      <button class="btn-danger" id="close-mixer" style="margin-top:12px; padding:8px 20px; font-size:13px;">Close</button>
+    </div>
+  </div>
+
+  <!-- Full Map Modal [M] -->
+  <div id="map-modal" class="overlay">
+    <div class="card" style="max-width:580px;">
+      <h1 id="ui-map-title">🗺️ Mega City & Factory Map</h1>
+      <p id="ui-map-sub" style="font-size:12.5px;">Use roads to reach distant factories, schools, hospitals & Owner's house</p>
+      <canvas id="fullmap" width="480" height="480" style="border-radius:12px; border:2px solid #f59e0b; background:#1e293b; max-width:100%;"></canvas>
+      <div class="map-legend">
+        <span>🟡 You</span>
+        <span>🏗️ Site</span>
+        <span>🏠 Owner</span>
+        <span>🏊 Pond</span>
+        <span>⚽ Field</span>
+        <span>🏫 Schools</span>
+        <span>🏥 Hospitals</span>
+        <span>🏭 Cement</span>
+        <span>⚙️ Steel</span>
+        <span>🧱 Bricks</span>
+        <span>⏳ Sand</span>
+        <span>🪵 Sawmill</span>
+      </div>
+      <button class="btn-primary" id="close-map" style="margin-top:12px; padding:9px 24px; font-size:14px;">Close Map [M]</button>
+    </div>
+  </div>
+
+  <!-- Settings Modal [P] -->
+  <div id="settings-modal" class="overlay">
+    <div class="card" style="max-width:460px;">
+      <h1 id="ui-set-title">⚙️ Game Settings</h1>
+      <div class="shop-item">
+        <div>
+          <h4 id="ui-lang-h">Language / ভাষা</h4>
+          <small id="ui-lang-d">Story cutscenes always speak natural Bengali</small>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="buy-btn" id="lang-en-btn">English</button>
+          <button class="buy-btn" id="lang-bn-btn">বাংলা</button>
+        </div>
+      </div>
+      <div class="shop-item">
+        <div>
+          <h4 id="ui-cam-h">Camera View [C]</h4>
+          <small id="ui-cam-d">Switch between 3rd-Person & 1st-Person</small>
+        </div>
+        <button class="buy-btn" id="cam-mode-btn">3rd Person</button>
+      </div>
+      <div class="shop-item">
+        <div>
+          <h4 id="ui-shd-h">Shadows Quality</h4>
+          <small id="ui-shd-d">Turn off if FPS is low</small>
+        </div>
+        <button class="buy-btn" id="shadow-toggle-btn">ON</button>
+      </div>
+      <button class="btn-primary" id="close-settings" style="margin-top:14px; padding:10px 24px; font-size:15px;">Save & Close</button>
+    </div>
+  </div>
+
+  <!-- Cutscene Cinematic Bars -->
+  <div id="cutscene-ui">
+    <div class="cine-bar top"></div>
+    <div class="cine-bar bottom">
+      <div id="cutscene-dialogue">
+        <div id="cutscene-speaker">👷 রাজমিস্ত্রি (তুমি)</div>
+        <div id="cutscene-text">আসসালামু আলাইকুম আঙ্কেল!</div>
+      </div>
+      <div id="cutscene-skip">Press [SPACE] to Skip Cutscene</div>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div id="left-col">
+      <div id="top-left" class="panel">
+        <h2 id="project-title">🏗️ BD Rajmistri Project</h2>
+        <div class="stat-row"><span id="lbl-stage">Stage:</span> <strong id="stage-text" style="color:#38bdf8;">1. Pillars</strong></div>
+        <div class="stat-row"><span id="lbl-prog">Progress:</span> <strong id="stage-subtext">0 / 4 Pillars</strong></div>
+        <div class="stat-row"><span id="lbl-cash">Cash:</span> <span id="taka-display" class="taka">৳ 500</span></div>
+        <div id="orders-list" class="orders-box">No active truck orders</div>
+      </div>
+
+      <div id="minimap-wrap" class="panel">
+        <div class="mm-title" id="ui-mm-title">🗺️ Map [M] — 🚲 [V] — ⚙️ [P]</div>
+        <canvas id="minimap" width="166" height="166"></canvas>
+      </div>
+    </div>
+
+    <div id="top-right" class="panel">
+      <div id="ui-pocket-title" style="font-size:12.5px; font-weight:700; color:#fbbf24; margin-bottom:4px;">🎒 Pocket Inventory</div>
+      <div id="inv-list" class="inv-grid"></div>
+      <div id="site-stock-summary" class="site-stock-box">Site Stock: ...</div>
+      <div id="bucket-status" class="stock-box">🪣 Bucket: Empty (0)</div>
+      <div id="bike-badge" class="bike-badge" style="display:none;">🚲 Riding Bicycle ([Space] Bell)</div>
+      <div style="display:flex; gap:4px; margin-top:6px; flex-wrap:wrap;">
+        <button class="hud-btn secondary" id="lock-btn">🎯 FPS</button>
+        <button class="hud-btn" id="cam-btn" style="background:#38bdf8;">🎥 3rd</button>
+        <button class="hud-btn" id="map-btn">🗺️ [M]</button>
+        <button class="hud-btn" id="settings-btn" style="background:#94a3b8;">⚙️ [P]</button>
+        <button class="hud-btn" id="wait-btn" style="background:#a855f7; color:#fff;">⏳ +30s</button>
+        <button class="hud-btn danger" id="reset-hud-btn">Reset</button>
+      </div>
+    </div>
+
+    <div id="crosshair"></div>
+    <div id="prompt"></div>
+    <div id="toast"></div>
+
+    <!-- Tool Hotbar -->
+    <div id="hotbar">
+      <div class="slot active" data-tool="0"><span>1</span><b class="t-lbl-0">✋ Hand</b></div>
+      <div class="slot" data-tool="1"><span>2</span><b class="t-lbl-1">🔨 Hammer</b></div>
+      <div class="slot" data-tool="2"><span>3</span><b class="t-lbl-2">⛏️ Spade</b></div>
+      <div class="slot" data-tool="3"><span>4</span><b class="t-lbl-3">🪣 Bucket</b></div>
+    </div>
+  </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/world.js"></script>
+<script src="js/visuals.js"></script>
+<script src="js/characters.js"></script>
+<script src="js/life.js"></script>
+<script src="js/construction.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/main.js"></script>
+<script src="js/effect.js"></script>
+<script src="js/gear.js"></script>
+<script src="js/horns.js"></script>
+<script src="js/buildings.js"></script>
+</body>
+</html>
